@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Amiri_Quran } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -10,6 +10,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const amiriQuran = Amiri_Quran({
+  weight: "400",
+  variable: "--font-amiri-quran",
+  subsets: ["arabic", "latin"]
 });
 
 export const metadata: Metadata = {
@@ -25,7 +31,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`
+          ${geistSans.variable}
+          ${geistMono.variable}
+          ${amiriQuran.variable}
+          antialiased dark
+        `}
       >
         {children}
       </body>
